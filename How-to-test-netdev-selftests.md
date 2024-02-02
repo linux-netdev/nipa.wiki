@@ -57,3 +57,4 @@ vng -v --run . --user root --cpus 4 -- \
  * To simulate the "ksft" (i.e. non-"metal") runners add ``--disable-kvm`` to ``vng`` options.
  * Skip the ``-v`` option if you don't want to see kernel logs.
  * If QEMU fails to start try using ``--disable-microvm``.
+ * some tests try to write into the PWD and virtme-ng gives by default RO access to the host filesystem, to override that add ``--rwdir tools/testing/selftests/net/``
