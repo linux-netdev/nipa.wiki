@@ -56,4 +56,4 @@ vng -v --run . --user root --cpus 4 -- \
 
  * To simulate the "ksft" (i.e. non-"metal") runners add ``--disable-kvm`` to ``vng`` options.
  * Skip the ``-v`` option if you don't want to see kernel logs.
- * If QEMU fails to start try using ``--disable-microvm```
+ * If QEMU fails to start try using ``--disable-microvm``.
