@@ -48,8 +48,12 @@ make -C tools/testing/selftests/ TARGETS=net/forwarding
 Executor runs tests one by one:
 
 ```
-vng --run . --user root --cpus 4 -- \
+vng -v --run . --user root --cpus 4 -- \
         make -C tools/testing/selftests TARGETS=net TEST_PROGS=pmtu.sh TEST_GEN_PROGS="" run_tests
 ```
 
-To simulate the "ksft" (i.e. non-"metal") runners add ``--disable-kvm`` to ``vng`` options.
+### Tips
+
+ * To simulate the "ksft" (i.e. non-"metal") runners add ``--disable-kvm`` to ``vng`` options.
+ * Skip the ``-v`` option if you don't want to see kernel logs.
+ * If QEMU fails to start try using ``--disable-microvm```
