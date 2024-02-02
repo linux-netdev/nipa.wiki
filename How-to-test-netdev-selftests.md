@@ -32,7 +32,10 @@ vng --build  --config tools/testing/selftests/net/forwarding/config
 
 The "-dbg" runners get extra debug options:
 ```
-vng --build  --config tools/testing/selftests/net/forwarding/config -f kernel/configs/debug.config -f kernel/configs/x86_debug.config
+vng --build  \
+        --config tools/testing/selftests/net/forwarding/config \
+        --config kernel/configs/debug.config \
+        --config kernel/configs/x86_debug.config
 ```
 
 Tests are built separately, e.g. for forwarding:
