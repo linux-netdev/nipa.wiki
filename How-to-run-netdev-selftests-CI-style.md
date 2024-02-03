@@ -25,7 +25,7 @@ Kernels are built with just the relevant options enabled, for instance for net s
 ```
 vng --build  --config tools/testing/selftests/net/config
 ```
-for forwarding selftests:
+and for forwarding selftests we'd use the forwarding config:
 ```
 vng --build  --config tools/testing/selftests/net/forwarding/config
 ```
