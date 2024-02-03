@@ -54,7 +54,13 @@ vng -v --run . --user root --cpus 4 -- \
 
 ### Tips
 
- * To simulate the "ksft" (i.e. non-"metal") runners add ``--disable-kvm`` to ``vng`` options.
+Reproducing flakiness:
+
+ * Some executors do not limit the number of CPUs with ``--cpus 4``, leaving the ``vng``'s default of using all host CPUs (around 64 in NIPA runners).
+ * To simulate the slow "ksft" (i.e. non-"metal") runners add ``--disable-kvm`` to ``vng`` options.
+
+Things not working:
+
  * Skip the ``-v`` option if you don't want to see kernel logs.
  * If QEMU fails to start try using ``--disable-microvm``.
  * some tests try to write into the PWD and virtme-ng gives by default RO access to the host filesystem, to override that add ``--rwdir tools/testing/selftests/net/``
