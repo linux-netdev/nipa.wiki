@@ -13,11 +13,10 @@ virtme-ng builds the kernel and runs the tests.
 
 ## Runner types
 
-There are 3 runner types which can be distinguished by looking at the "Remote". Runners with "metal" in the name of remote run on a bare metal machine but still in `vng`, meaning the VMs which execute the tests have KVM virtualization. This is the most usual way to run tests. 
-
-Runners without "metal" in the name ("ksft") run in a VM, so `vng` has to deal with nested virtualization and no KVM support.
-
-Then there are runners with a "-dbg" suffix, those have extra debug Kconfig options enabled.
+There are 3 runner types which can be distinguished by looking at the "Remote":
+ - runners called `metal-${name}` are netdev runners running with a normal / full performance kernel;
+ - runners called `metal-${name}-dbg` are netdev runners running with debug kernels;
+ - runners without `metal-` in the name are external, run by other teams / companies and reported to the system.
 
 ## How to build
 
@@ -54,10 +53,10 @@ vng -v --run . --user root --cpus 4 -- \
 
 ### Tips
 
-Reproducing flakiness:
+We found that following changes increase test flakiness and can help reproduce rare failures:
 
- * Some executors do not limit the number of CPUs with ``--cpus 4``, leaving the ``vng``'s default of using all host CPUs (around 64 in NIPA runners).
- * To simulate the slow "ksft" (i.e. non-"metal") runners add ``--disable-kvm`` to ``vng`` options.
+ * Increase the number of CPUs with ``--cpus $number``.
+ * Disable KVM support by passing ``--disable-kvm`` to ``vng``.
 
 Things not working:
 
