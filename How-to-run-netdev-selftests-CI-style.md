@@ -63,3 +63,4 @@ Things not working:
  * Skip the ``-v`` option if you don't want to see kernel logs.
  * If QEMU fails to start try using ``--disable-microvm``.
  * some tests try to write into the PWD and virtme-ng gives by default RO access to the host filesystem, to override that add ``--rwdir tools/testing/selftests/net/``
+ * some tests use kernel modules loaded at run-time and the virtme environment uses the host modprobe configuration. Local configuration, e.g. module blacklist, can cause tests failure. To start virtme with an empty modprobe configuration use: ``mkdir modprobe.d; vng --rodir /etc/modprobe.d=modprobe.d #... other options``
