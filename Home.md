@@ -12,3 +12,7 @@ CI:
 
 Patchwork:
  * [patchwork state change log (from pw-* email commands)](https://netdev.bots.linux.dev/pw-bot.html)
+
+Contact:
+ * reach out to netdev@vger.kernel.org via email, or
+ * open a discussion on GitHub.
