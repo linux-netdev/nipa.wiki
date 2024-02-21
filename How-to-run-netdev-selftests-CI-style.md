@@ -42,6 +42,8 @@ Tests are built separately, e.g. for forwarding:
 make -C tools/testing/selftests/ TARGETS=net/forwarding
 ```
 
+Building tests is prone to failing as it tries to use distro headers by default. If compilation fails, generate uAPI headers: `make headers`, and try again.
+
 ## How to run
 
 Executor runs tests one by one:
