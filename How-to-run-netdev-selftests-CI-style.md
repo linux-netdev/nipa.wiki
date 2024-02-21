@@ -20,6 +20,8 @@ There are 3 runner types which can be distinguished by looking at the "Remote":
 
 ## How to build
 
+### Building the kernel
+
 Kernels are built with just the relevant options enabled, for instance for net selftests:
 ```
 vng --build  --config tools/testing/selftests/net/config
@@ -36,6 +38,10 @@ vng --build  \
         --config kernel/configs/debug.config \
         --config kernel/configs/x86_debug.config
 ```
+
+`vng` is unreliable at detecting when kernels need to be rebuilt so it's a good idea to run `make mrproper` before the build to delete old builds. Note that `make mrproper` will remove a lot of artifacts, including your old configs!
+
+### Building the tests
 
 Tests are built separately, e.g. for forwarding:
 ```
