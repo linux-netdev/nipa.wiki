@@ -66,6 +66,12 @@ The "-dbg" runner (and possibly other external runners) export `KSFT_MACHINE_SLO
 
 ### Tips
 
+#### Improving performances
+
+virtme-ng will use [`virtiofs`](https://virtio-fs.gitlab.io/) if `virtiofsd` is available on the host. `virtiofs` apparently [performs much better than 9p](https://lwn.net/Articles/951313/). Please note that 9p will be used for directories given to `--rwdir` and `--rodir` options: best not to use it with the whole kernel source tree. It might then be better to use `--rw` or `--overlay-rwdir` instead.
+
+When virtme-ng is launched from a container, make sure it can access `/dev/kvm`, not to fallback to the `tcg` backend, which is slower. For example if you use Docker, an easy way to get KVM support is to use the `--privileged` option with `docker run`.
+
 #### Reproducing unstable tests
 
 We found that following changes increase test flakiness and can help reproduce rare failures:
