@@ -72,6 +72,8 @@ We found that following changes increase test flakiness and can help reproduce r
 
  * Increase the number of CPUs with ``--cpus $number``.
  * Disable KVM support by passing ``--disable-kvm`` to ``vng``.
+ * Generate some noises on the host: ``stress-ng --cpu $(nproc) --iomix $(nproc) --vm $(nproc) --vm-bytes 1G --timeout 60m``
+ * Reduce the priority of the VM: ``sudo renice -n 20 -p $(pidof qemu-system-x86_64)``
 
 #### If things are not working
 
