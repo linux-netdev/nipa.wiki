@@ -66,12 +66,14 @@ The "-dbg" runner (and possibly other external runners) export `KSFT_MACHINE_SLO
 
 ### Tips
 
+#### Reproducing unstable tests
+
 We found that following changes increase test flakiness and can help reproduce rare failures:
 
  * Increase the number of CPUs with ``--cpus $number``.
  * Disable KVM support by passing ``--disable-kvm`` to ``vng``.
 
-If things are not working:
+#### If things are not working
 
  * Skip the ``-v`` option if you don't want to see kernel logs.
  * If QEMU fails to start try using ``--disable-microvm``.
