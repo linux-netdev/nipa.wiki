@@ -9,6 +9,7 @@ Netdev CI: https://netdev.bots.linux.dev/status.html
 ## vng
 
 We run tests in virtme-ng: https://github.com/arighi/virtme-ng
+
 virtme-ng builds the kernel and runs the tests.
 
 ## Runner types
@@ -70,7 +71,7 @@ We found that following changes increase test flakiness and can help reproduce r
  * Increase the number of CPUs with ``--cpus $number``.
  * Disable KVM support by passing ``--disable-kvm`` to ``vng``.
 
-Things not working:
+If things are not working:
 
  * Skip the ``-v`` option if you don't want to see kernel logs.
  * If QEMU fails to start try using ``--disable-microvm``.
