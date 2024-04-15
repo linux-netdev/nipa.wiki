@@ -36,8 +36,7 @@ The "-dbg" runners get extra debug options:
 ```
 vng --build  \
         --config tools/testing/selftests/net/forwarding/config \
-        --config kernel/configs/debug.config \
-        --config kernel/configs/x86_debug.config
+        --config kernel/configs/debug.config
 ```
 
 `vng` is unreliable at detecting when kernels need to be rebuilt so it's a good idea to run `make mrproper` before the build to delete old builds. Note that `make mrproper` will remove a lot of artifacts, including your old configs!
