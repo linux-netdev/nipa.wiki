@@ -19,3 +19,10 @@ See [Running driver tests](https://github.com/linux-netdev/nipa/wiki/Running-dri
 
 NIPA currently has no code for running on real machines, netdev maintainers themselves only run the tests in virtual machines.
 This is an area where we expect contributions from driver maintainers, or for drivers maintainers to do their own thing.
+
+## UI
+
+The driver tests will feed into existing UIs but we will also create a special UI to highlight the supported drivers.
+
+### TODO
+- the UI should be pretty simple to do, but we need the first driver to start reporting..
