@@ -1,5 +1,3 @@
-# Netdev CI system
-
 High level flow of the full system:
 
 ![](https://github.com/linux-netdev/nipa/blob/main/docs/ci.svg)
