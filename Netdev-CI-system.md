@@ -34,6 +34,29 @@ References:
 
 **Important**: keep in mind that NIPA executors are just samples, the only real requirement is that the executor produces a correct results JSON.
 
+### Dev: How to test locally?
+
+If you need to modify or add [executors](https://github.com/linux-netdev/nipa/tree/main/contest/remote), it is easy to test them locally. First, you need to a config file, following the template usually put in comment at the top of each executor, something like this:
+
+```
+[executor]
+name=kunit
+group=all
+test=kunit-alltests
+init=force
+[remote]
+branches=https://netdev.bots.linux.dev/static/nipa/branches.json
+[local]
+tree_path=/PATH/TO/linux
+base_path=/PATH/TO/testing/kunit
+results_path=results
+json_path=jsons
+[www]
+url=https://something
+```
+
+Then, make sure that the repo under `local` → `tree_path` already has a branch with the same name as the newest branch in the testing repo (from `remote` → `branches`). That way executors won't even touch your Linux repo, it should do a build in-place.
+
 ## Remote site DB
 
 Static / hand edited file listing all remote sites. Its primary purpose is to inform the Collector where to fetch results from. Collector uses it to poll appropriate sources of results, it also times out the search if the results do not arrive within 8 hours.
