@@ -57,6 +57,8 @@ url=https://something
 
 Then, make sure that the repo under `local` → `tree_path` already has a branch with the same name as the newest branch in the testing repo (from `remote` → `branches`). That way executors won't even touch your Linux repo, it should do a build in-place.
 
+Finally, the executor can be started, e.g. `/PATH/TO/contest/remote/kunit.py`
+
 ## Remote site DB
 
 Static / hand edited file listing all remote sites. Its primary purpose is to inform the Collector where to fetch results from. Collector uses it to poll appropriate sources of results, it also times out the search if the results do not arrive within 8 hours.
