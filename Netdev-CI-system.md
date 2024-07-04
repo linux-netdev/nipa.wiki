@@ -124,15 +124,15 @@ Results file contains:
 </tr>
 <tr>
   <td>results</td>
-  <td></td>
-  <td>String</td>
-  <td></td>
-</tr>
-<tr>
-  <td>results</td>
   <td>result</td>
   <td>String</td>
   <td>pass / fail / skip.</td>
+</tr>
+<tr>
+  <td>results</td>
+  <td>retry</td>
+  <td>String</td>
+  <td>(Optional) result for the retry run if first run failed - pass / fail / skip.</td>
 </tr>
 <tr>
   <td>results</td>
