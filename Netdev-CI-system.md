@@ -36,7 +36,7 @@ References:
 
 **Important**: keep in mind that NIPA executors are just samples, the only real requirement is that the executor produces a correct results JSON.
 
-## Remote site DB
+## remotes
 
 Static / hand edited file listing all remote sites. Its primary purpose is to inform the Collector where to fetch results from. Collector uses it to poll appropriate sources of results, it also times out the search if the results do not arrive within 8 hours.
 
@@ -141,6 +141,10 @@ Periodically reads the results collected by Collector and reports results for in
 Status updater performs reverse mapping of branch to list of patches it contained.
 One patch can be in multiple branches (in fact it's present in all branches until discarded from PW or merged).
 The status in patchwork will be the "best" result over all branches.
+
+## filters
+
+Static / hand edited file listing flaky tests which should be ignored.
 
 # Hacking
 
