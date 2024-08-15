@@ -42,7 +42,7 @@ vng --build  \
 `vng` is unreliable at detecting when kernels need to be rebuilt so it's a good idea to run `make mrproper` before the build to delete old builds. Note that `make mrproper` will remove a lot of artifacts, including your old configs!
 
 > [!IMPORTANT]  
->  When using vng --config <config file>, be aware that it uses your local .config as a starting point. If you're introducing a new test or dependency, ensure you don't have a pre-existing `.config` file in your working directory. This allows you to test against the kernel's default configuration without any local modifications interfering.
+>  When using `vng --config <config file>`, be aware that it uses your local `.config` as a starting point. If you're introducing a new test or dependency, ensure you don't have a pre-existing `.config` file in your working directory. This allows you to test against the kernel's default configuration without any local modifications interfering.
 
 ### Building the tests
 
