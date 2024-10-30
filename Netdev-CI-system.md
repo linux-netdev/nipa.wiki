@@ -58,70 +58,97 @@ Results file contains:
 
 <table>
 <tr>
-  <th colspan="2">Filed</th>
+  <th colspan="3">Filed</th>
   <th>Format</th>
   <th>Description</th>
 </tr>
 <tr>
-  <td colspan="2">executor</td>
+  <td colspan="3">executor</td>
   <td></td>
   <td>See doc in manifest.</td>
 </tr>
 <tr>
-  <td colspan="2">branch</td>
+  <td colspan="3">branch</td>
   <td></td>
   <td>See doc in manifest.</td>
 </tr>
 <tr>
-  <td colspan="2">start</td>
+  <td colspan="3">start</td>
   <td>String</td>
   <td>ISO formatted date (UTC). When execution started.</td>
 </tr>
 <tr>
-  <td colspan="2">end</td>
+  <td colspan="3">end</td>
   <td>String</td>
   <td>ISO formatted date (UTC). When execution finished.</td>
 </tr>
 <tr>
-  <td colspan="2">link</td>
+  <td colspan="3">link</td>
   <td>String</td>
   <td>(Optional) URL to detailed outputs for the entire executor run (including executor setup and infrastructure logs).</td>
 </tr>
 <tr>
-  <td>results</td>
-  <td>test</td>
+  <td colspan="5"> <i>results is an array of objects listing tests and their results</i> </td>
+</tr>
+<tr>
+  <td rowspan="11">results</td>
+  <td colspan="2">test</td>
   <td>String</td>
   <td>Name of the test.</td>
 </tr>
 <tr>
-  <td>results</td>
-  <td>group</td>
+  <td colspan="2">group</td>
   <td>String</td>
   <td>Group of tests, used to collapse outputs in UI, and potentially selectively run tests based on what changed in the tree.</td>
 </tr>
 <tr>
-  <td>results</td>
-  <td>result</td>
+  <td colspan="2">result</td>
   <td>String</td>
   <td>pass / fail / skip.</td>
 </tr>
 <tr>
-  <td>results</td>
-  <td>retry</td>
-  <td>String</td>
-  <td>(Optional) result for the retry run if first run failed - pass / fail / skip.</td>
-</tr>
-<tr>
-  <td>results</td>
-  <td>link</td>
+  <td colspan="2">link</td>
   <td>String</td>
   <td>URL to where the detailed outputs can be viewed. Could be the same for all tests if the executor generates a single combined output for all tests. Splitting up results per test is preferred.</td>
 </tr>
 <tr>
-  <td>results</td>
-  <td>crashes</td>
+  <td colspan="2">time</td>
+  <td>Number</td>
+  <td>(Optional) Test runtime in seconds (may include fractional part).</td>
+</tr>
+<tr>
+  <td colspan="2">retry</td>
+  <td>String</td>
+  <td>(Optional) result for the retry run if first run failed - pass / fail / skip.</td>
+</tr>
+<tr>
+  <td colspan="2">crashes</td>
   <td>String</td>
   <td>(Optional) Array of strings. Fingerprints of crashes which happened during the test.</td>
+</tr>
+<tr>
+  <td rowspan="4">results</td>
+  <td>test</td>
+  <td>String</td>
+  <td>Subcase - subcase name.</td>
+</tr>
+<tr>
+  <td>result</td>
+  <td>String</td>
+  <td>Subcase - pass / fail / skip.</td>
+</tr>
+<tr>
+  <td>time</td>
+  <td>Number</td>
+  <td>(Optional) Subcase - subcase runtime (in sec).</td>
+</tr>
+<tr>
+  <td>retry</td>
+  <td>String</td>
+  <td>(Optional) Subcase - pass / fail / skip.</td>
+</tr>
+<tr>
+  <td colspan="5"> <i>results within results is an array of objects listing <b>sub-</b>tests and their results. Most fields are optional and inherited from the main test.</i> </td>
 </tr>
 </table>
 
