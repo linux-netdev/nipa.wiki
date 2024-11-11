@@ -19,6 +19,16 @@ The manifest (branches.json) is an array of objects with following fields:
 | date | String | ISO formatted date (UTC). When the branch was created. |
 | base | String | Hash of the base commit, on top of which changes to be tested are applied. |
 
+The detailed file (branches-info.json) is an object keyed by branch name, each entry contains an object with following fields:
+
+| Field | Format | Description |
+| --- | --- | --- |
+| series | Array of Number | IDs of patchwork series applied in the branch. |
+| prs | Array of Number | IDs of patchwork pull requests applied in the branch. |
+| extras | Array of String | Local patches branch constructor applied (usually workarounds and fixes). |
+| base-pulls | String | Extra branches pulled in to construct the tree (usually the `net` tree in case of `net-next` testing). |
+| new-changes | Boolean | Whether the branch differs from the previous branch. |
+
 Branches are deleted a month after creation.
 
 References:
@@ -30,9 +40,14 @@ References:
 
 Executors periodically check branch manifest and kick off tests if new branches were created. It’s possible to also hook executors to GitHub actions. There should be no filtering whether tests should run for a given branch (any code exercised by the tests has been changed), to simplify analysis and reasoning about reliability of the infra (if the tests are not reported - it’s a bug).
 
-References:
- - NIPA’s basic executor running a bash script: [exec.py](https://github.com/linux-netdev/nipa/blob/main/contest/remote/exec.py)
- - NIPA’s executor for running kselftests: [vmksft-p.py](https://github.com/linux-netdev/nipa/blob/main/contest/remote/vmksft-p.py)
+Simplest executor runs a configured script / binary and reports the result based on its exit code - [exec.py](https://github.com/linux-netdev/nipa/blob/main/contest/remote/exec.py)
+
+GitHub executor "forwards" the testing to a GitHub CI - [gh.py](https://github.com/linux-netdev/nipa/blob/main/contest/remote/gh.py)
+It expects a branch which already has an open pull request. The executor pushes to this branch and watches the CI results for the already open pull request. It converts GitHub results into NIPA format. This executor is built for BPF GitHub repo, specifically.
+
+Kernel selftest executor uses virtme-ng to execute kernel selftests inside a virtual machine - [vmksft-p.py](https://github.com/linux-netdev/nipa/blob/main/contest/remote/vmksft-p.py). It's the our main workhorse for all software testing. 
+
+![](https://github.com/linux-netdev/nipa/blob/main/docs/execs.svg)
 
 **Important**: keep in mind that NIPA executors are just samples, the only real requirement is that the executor produces a correct results JSON.
 
