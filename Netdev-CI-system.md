@@ -103,6 +103,13 @@ Results file contains:
   <td>(Optional) URL to detailed outputs for the entire executor run (including executor setup and infrastructure logs).</td>
 </tr>
 <tr>
+  <td colspan="3">device</td>
+  <td>Object</td>
+  <td>Information about the device against which the tests were run. See the <a href="https://github.com/linux-netdev/nipa/wiki/Netdev-CI-system/#device-information">Device information</a> section for info about the format.<br />
+      Required for results of device (e.g. NIC) testing, should not be present for SW testing results.
+  </td>
+</tr>
+<tr>
   <td colspan="5"> <i>results is an array of objects listing tests and their results</i> </td>
 </tr>
 <tr>
@@ -172,6 +179,14 @@ The contents of the manifest and result files should be rotated monthly.
 References:
 - Example results manifest file: https://netdev-3.bots.linux.dev/vmksft-net-dbg/jsons/results.json
 - Example results files: https://netdev-3.bots.linux.dev/vmksft-net-dbg/jsons/
+
+### Device information
+
+The "device" object should contain relevant information about the device and driver which was tested. It should contain enough information for the maintainers to identify changes in pass / fail status due to FW updates, and for users to understand why their device results differ from upstream results (e.g. different generation of HW).
+
+Format must match the output of devlink device info with outer nests removed:
+<pre>devlink -j dev info $device | jq '.[][]'</pre>
+Ideally the driver should provide the relevant information via devlink, but it is okay to construct the output in the runner, without calling devlink (e.g. based on PCI VPD data). It is also okay to remove potentially sensitive information like serial numbers.
 
 ## Collector
 
