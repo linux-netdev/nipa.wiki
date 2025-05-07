@@ -4,9 +4,11 @@ General:
  * [netdev subsystem process documentation](https://www.kernel.org/doc/html/next/process/maintainer-netdev.html)
  * [net-next open/close status](https://netdev.bots.linux.dev/net-next.html)
 
-Running tests:
- * [How to reproduce CI results](https://github.com/linux-netdev/nipa/wiki/How-to-run-netdev-selftests-CI-style)
- * [Running driver tests](https://github.com/linux-netdev/nipa/wiki/Running-driver-tests)
+Networking selftests:
+ * [Guidance for test authors](https://github.com/linux-netdev/nipa/wiki/Guidance-for-test-authors)
+ * Running tests
+   * [How to reproduce CI results](https://github.com/linux-netdev/nipa/wiki/How-to-run-netdev-selftests-CI-style)
+   * [Running driver tests](https://github.com/linux-netdev/nipa/wiki/Running-driver-tests)
    * [Running driver tests on virtio](https://github.com/linux-netdev/nipa/wiki/Running-driver-tests-on-virtio)
 
 Netdev CI system:
