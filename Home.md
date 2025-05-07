@@ -7,6 +7,7 @@ General:
 Running tests:
  * [How to reproduce CI results](https://github.com/linux-netdev/nipa/wiki/How-to-run-netdev-selftests-CI-style)
  * [Running driver tests](https://github.com/linux-netdev/nipa/wiki/Running-driver-tests)
+   * [Running driver tests on virtio](https://github.com/linux-netdev/nipa/wiki/Running-driver-tests-on-virtio)
 
 Netdev CI system:
  * [How the CI system works](https://github.com/linux-netdev/nipa/wiki/Netdev-CI-system)
