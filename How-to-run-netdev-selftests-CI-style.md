@@ -31,6 +31,7 @@ and for forwarding selftests we'd use the forwarding config:
 ```
 vng --build  --config tools/testing/selftests/net/forwarding/config
 ```
+In other words the runner for `net` will not have the options for `forwarding` enabled. Test authors must ensure that all relevant options are listed in the `config` file local to the test!
 
 The "-dbg" runners get extra debug options:
 ```
