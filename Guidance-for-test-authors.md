@@ -13,7 +13,10 @@ distro kernel configs are unlikely to be accepted.
 
 ### Avoid libraries and frameworks
 Test files should be relatively self contained. The libraries should only include very core or non-trivial code.
-It may be tempting to "factor out" the common code, but ignore that urge. Library code increases the barrier of entry, and complexity in general.
+It may be tempting to "factor out" the common code, but fight that urge. Library code increases the barrier of entry, and complexity in general.
+
+### Avoid mixing test code and boilerplate
+Similarly to the previous point, in Python, try to avoid adding code in the `main()` function which instantiates `NetDrvEnv()` and calls `ksft_run()`. It's okay to set up global resources (e.g. open an RtNetlink socket used by multiple tests), but any complex logic, test-specific environment configuration and validation should be done in the tests (even if it means it has to be repeated).
 
 ### Local host is the DUT
 Dual-host tests (tests with an endpoint) should be written from the DUT perspective. IOW the local machine should be the one tested, remote is just for traffic generation and may be shared.
