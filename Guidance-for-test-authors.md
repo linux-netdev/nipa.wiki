@@ -1,5 +1,16 @@
 This document mostly applies to Python tests but some of the guidance may be more broadly applicable.
 
+### Ensure necessary kernel config knobs are set
+
+Each test directory has a `config` file listing which kernel
+configuration options the tests depend on. This file must be kept
+up to date, our CIs build minimal kernels for each test group. 
+
+Adding checks inside the tests to validate that the necessary kernel
+configs are enabled is discouraged. The test author may include such
+checks, but standalone patches to make tests compatible e.g. with 
+distro kernel configs are unlikely to be accepted.
+
 ### Avoid libraries and frameworks
 Test files should be relatively self contained. The libraries should only include very core or non-trivial code.
 It may be tempting to "factor out" the common code, but ignore that urge. Library code increases the barrier of entry, and complexity in general.
