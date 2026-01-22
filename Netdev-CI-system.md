@@ -34,7 +34,7 @@ Branches are deleted a month after creation.
 References:
 - Code: https://github.com/linux-netdev/nipa/blob/master/trivial-net-brancher.py
 - Repo where branches to test are pushed: https://github.com/linux-netdev/testing
-- JSON manifest of branches: https://netdev.bots.linux.dev/static/nipa/branches.json
+- JSON manifest of branches: https://netdev-ctrl.bots.linux.dev/contest/branches.json
 
 ## Executors
 
@@ -216,7 +216,7 @@ group=all
 test=kunit-alltests
 init=force
 [remote]
-branches=https://netdev.bots.linux.dev/static/nipa/branches.json
+branches=https://netdev-ctrl.bots.linux.dev/contest/branches.json
 [local]
 tree_path=/PATH/TO/linux
 base_path=/PATH/TO/testing/kunit
