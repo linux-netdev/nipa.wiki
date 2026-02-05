@@ -6,9 +6,6 @@ Netdev CI generates branches to test (and a JSON manifest of all branches) and e
 
 See [How the CI system works](https://github.com/linux-netdev/nipa/wiki/Netdev-CI-system) for more details and JSON schemas.
 
-### TODO
-- currently we only have 1 "stream" of branches - cut every 3h, for drivers we'll likely need to create a less frequent stream; please test using the "3h stream" for now
-
 ## Driver tests
 
 Drivers are expected to be tested with the `drivers/net` and `drivers/net/hw` selftest targets.
@@ -23,6 +20,3 @@ This is an area where we expect contributions from driver maintainers, or for dr
 ## UI
 
 The driver tests will feed into existing UIs but we will also create a special UI to highlight the supported drivers.
-
-### TODO
-- the UI should be pretty simple to do, but we need the first driver to start reporting..
