@@ -4,6 +4,8 @@ Starting with Linux v6.12 all NIC drivers will be required to run an instance of
 
 Netdev CI generates branches to test (and a JSON manifest of all branches) and expects the runner (i.e. the remote end) to output results in JSON format somewhere where the CI can fetch them from over HTTP. One of the simplest ways to publish the results is to upload them to GitHub Storage (this is what TDC runners do).
 
+The HW runners should follow the HW branch stream (which contains only code which passed SW testing): https://netdev.bots.linux.dev/contest/branches-hw.json
+
 See [How the CI system works](https://github.com/linux-netdev/nipa/wiki/Netdev-CI-system) for more details and JSON schemas.
 
 ## Driver tests
@@ -12,10 +14,13 @@ Drivers are expected to be tested with the `drivers/net` and `drivers/net/hw` se
 
 See [Running driver tests](https://github.com/linux-netdev/nipa/wiki/Running-driver-tests) for more details on how to compile, deploy and run the tests.
 
+## Device info
+
+It's very important that the results contain the ``device`` object. Otherwise our CI will not consider the results as reported for a real driver. See more info at the [CI system page](https://github.com/linux-netdev/nipa/wiki/Netdev-CI-system/#device-information).
+
 ## Executors
 
-NIPA currently has no code for running on real machines, netdev maintainers themselves only run the tests in virtual machines.
-This is an area where we expect contributions from driver maintainers, or for drivers maintainers to do their own thing.
+NIPA contains some code we use to run tests on real HW under ``contest/hw/``. That said most external runners have their instrumentation, better suited to the local infrastructure.
 
 ## UI
 
