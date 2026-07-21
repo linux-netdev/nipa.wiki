@@ -18,6 +18,10 @@ See [Running driver tests](https://github.com/linux-netdev/nipa/wiki/Running-dri
 
 It's very important that the results contain the ``device`` object. Otherwise our CI will not consider the results as reported for a real driver. See more info at the [CI system page](https://github.com/linux-netdev/nipa/wiki/Netdev-CI-system/#device-information).
 
+## Test case breakdown
+
+HW runners must provide sub-case breakdown. Executor should parse the TAP output of the test and generate a nested ``results`` array listing sub-cases. This is important because no device supports the full feature set, most tests will fail. The NIPA regression checking tracks sub-cases rather than full cases.
+
 ## Executors
 
 NIPA contains some code we use to run tests on real HW under ``contest/hw/``. That said most external runners have their instrumentation, better suited to the local infrastructure.
