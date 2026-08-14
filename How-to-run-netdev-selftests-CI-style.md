@@ -65,7 +65,7 @@ vng -v --run . --user root --cpus 4 -- \
 
 ## Dealing with slow runners in performance/latency tests
 
-The "-dbg" runner (and possibly other external runners) export `KSFT_MACHINE_SLOW=yes` environment variable if the runner's performance is low. This can be used by performance and timing tests to avoid returning failures. The tests are expected to still execute the steps (for pure code coverage) but ignore not meeting performance goals.
+The "-dbg" runner (and possibly other external runners) export `KSFT_MACHINE_SLOW=yes` environment variable if the runner's performance is slow. This can be used by performance and timing tests to avoid returning failures. The tests are expected to still execute the steps (for pure code coverage) but ignore not meeting performance goals.
 
 ### Tips
 
