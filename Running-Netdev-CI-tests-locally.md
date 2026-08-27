@@ -1,4 +1,4 @@
-# Running Netdev CI tests locally
+# What is tested by the Netdev CI
 
 This page describes which tests are being executed by the netdev CI (aka NIPA), and how to reproduce them locally.
 
