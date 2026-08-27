@@ -231,3 +231,46 @@ We found that following changes increase test flakiness and thus can help reprod
  * If QEMU fails to start, try using `vng` with `--disable-microvm`.
  * Some tests try to write into the PWD and virtme-ng gives by default RO access to the host filesystem. You can either use OverlayFS with `--overlay-rwdir tools/testing/selftests/net/`, or a direct write access with 9p (might be slow if IO is important) using `--rwdir tools/testing/selftests/net/` or put the whole host filesystem in RW access with `--rw` (e.g. if launched from a container).
  * Some tests use kernel modules loaded at run-time and the virtme environment uses the host modprobe configuration. Local configuration, e.g. module blacklist, can cause tests failure. To start virtme with an empty modprobe configuration use: `mkdir modprobe.d; vng --rodir /etc/modprobe.d=modprobe.d #... other options`
+
+### Using the container image in a chroot
+
+In some environments, Docker and Podman might not be allowed. An alternative is to use a "simple" chroot environment:
+
+(Another alternative would be to build a QCOW image)
+
+Export the container on the build machine:
+```shell
+docker create --name nipa-selftests ghcr.io/linux-netdev/nipa-selftests:latest
+docker export -o nipa-selftests.tar nipa-selftests
+docker rm nipa-selftests
+```
+
+From the test machine, after having downloaded the image and picked the destination directory, prepare the environment:
+```shell
+CHROOT="${PWD}/chroot/nipa-selftests"
+mkdir -p "${CHROOT}"
+tar x -C "${CHROOT}/" -f nipa-selftests.tar
+cd "${CHROOT}"
+```
+
+Now with root rights:
+
+```shell
+# the classic mount bit (or use alternatives)
+mount -t proc /proc proc/
+mount -t sysfs /sys sys/
+mount --bind /dev dev/
+mount --bind /run run/
+# if network is needed: cp /etc/resolv.conf etc/resolv.conf
+
+# also mount --bind the kernel source dir
+
+# The chroot
+chroot "${CHROOT}" /bin/bash
+
+# clean
+umount --recursive "${CHROOT}"
+```
+
+> [!NOTE]
+> It is recommended to use the `nipa` user, with the same UID/GID as the one owning the kernel source dir.
