@@ -40,7 +40,7 @@ $ cd $nipa
 $ ./ingest_mdir.py --mdir /tmp/my-series --tree $linux
 ```
 
-The last step can be executed from a container, not to have to install all dependences manually:
+The last step can be executed from a container, not to have to install all dependencies manually:
 
 ```
 $ cd $nipa
@@ -76,7 +76,7 @@ This part describes how selftests are executed in the netdev CI. It's not the on
 
 ## Environment
 
-Virtual tests are executed in Fedora, latest version, with a bunch of dependences either from the official repos, or using some specific versions built from source. Tests are executed in light VMs with the help of [`virtme-ng`](https://github.com/arighi/virtme-ng) which is used to build the kernel and run the tests.
+Virtual tests are executed in Fedora, latest version, with a bunch of dependencies either from the official repos, or using some specific versions built from source. Tests are executed in light VMs with the help of [`virtme-ng`](https://github.com/arighi/virtme-ng) which is used to build the kernel and run the tests.
 
 > [!TIP]
 > The recommended way to execute these tests locally is to use our container images. This can be done by **running `vng`/`make`/`qemu` commands from a container** started with `${nipa}/docker/selftests/run.sh --pull`. Commands can be passed to this script to execute them directly from the container. An `alias` can be used to have a shorter prefix, see below.
