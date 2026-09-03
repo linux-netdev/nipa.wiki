@@ -23,7 +23,7 @@ There are 3 runner types which can be distinguished by looking at the "Remote":
 
 ## Environment
 
-Virtual tests are executed in Fedora, latest version, with a bunch of dependencies either from the official repos, or using some specific versions built from source. Tests are executed in light VMs with the help of [`virtme-ng`](https://github.com/arighi/virtme-ng) which is used to build the kernel and run the tests.
+Virtual tests are executed in Fedora, latest version, with a bunch of dependencies either from the official repos, or using some specific versions built from source. Tests are executed in lightweight VMs with the help of [`virtme-ng`](https://github.com/arighi/virtme-ng) which is used to build the kernel and run the tests.
 
 > [!TIP]
 > The recommended way to execute these tests locally is to use our container images. This can be done by **prefixing each `vng`/`make` command below** with:
@@ -144,7 +144,7 @@ Refer to the [kselftest doc](https://docs.kernel.org/dev-tools/kselftest.html#ru
 Check for:
 - failed tests: `not ok (...)`
 - skipped ones: `ok (...) # SKIP`
-- any types of errors in the tests
+- any type of errors in the tests
 - or reported by the kernel: `Call Trace:`, timeout, unexpected stop
 - with and without a debug kernel config: `kernel/configs/debug.config`
 - with a debug kernel config, check for leaks: scan (`echo scan > /sys/kernel/debug/kmemleak`), wait 5 seconds, scan again, check for leaks in `/sys/kernel/debug/kmemleak`
