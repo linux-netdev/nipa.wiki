@@ -37,16 +37,11 @@ $ git switch -c test netdev-next/main
 
 ## Execute the tests: be patient!
 $ cd $nipa
-$ ./ingest_mdir.py --mdir /tmp/my-series --tree $linux
-```
-
-The last step can be executed from a container, not to have to install all dependencies manually:
-
-```
-$ cd $nipa
 $ ./docker/build/run.sh --pull ./ingest_mdir.py \
         --mdir /tmp/my-series --tree $linux --result-dir out
 ```
+
+The last step doesn't have to be executed from a container, but then all dependencies need to be installed manually.
 
 > [!NOTE]  
 > * Images can be built locally using `./docker/build.sh` script.
@@ -56,13 +51,6 @@ $ ./docker/build/run.sh --pull ./ingest_mdir.py \
 # KUnit
 
 [KUnit instructions](https://docs.kernel.org/dev-tools/kunit/start.html) can be used here, but in short, you can execute:
-
-```console
-$ cd $linux
-$ ./tools/testing/kunit/kunit.py run --alltests --arch=x86_64
-```
-
-Or using the container:
 
 ```console
 $ cd $linux
