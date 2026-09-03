@@ -26,7 +26,7 @@ There are 3 runner types which can be distinguished by looking at the "Remote":
 Virtual tests are executed in Fedora, latest version, with a bunch of dependencies either from the official repos, or using some specific versions built from source. Tests are executed in lightweight VMs with the help of [`virtme-ng`](https://github.com/arighi/virtme-ng) which is used to build the kernel and run the tests.
 
 > [!TIP]
-> The recommended way to execute these tests locally is to use our container images. This can be done by **prefixing each `vng`/`make` command below** with:
+> The recommended way to execute these tests locally is to use our [container images](https://github.com/orgs/linux-netdev/packages). This can be done by **prefixing each `vng`/`make` command below** with:
 > * **either**: `${nipa}/docker/selftests/run.sh --pull`
 > * **or** the full Docker or Podman command, e.g.:
 >   ```console
@@ -68,6 +68,8 @@ done
 ```
 
 Feel free to adapt the `TARGETS` array depending on the modifications you did, e.g. by executing tests from the drivers side as well: `drivers/net drivers/net/bonding drivers/net/hw drivers/net/netconsole drivers/net/netdevsim drivers/net/team drivers/net/virtio_net`
+
+If new dependencies are required, feel free to modify the [Dockerfile](https://github.com/linux-netdev/nipa/blob/main/docker/selftests/Dockerfile) and create a [pull request](https://github.com/linux-netdev/nipa/pulls).
 
 Below is the detailed way to obtain the same results, plus some [Tips](#tips) at the end.
 
