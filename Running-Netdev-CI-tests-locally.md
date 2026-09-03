@@ -47,6 +47,7 @@ The last step doesn't have to be executed from a container, but then all depende
 > * Images can be built locally using `./docker/build.sh` script.
 > * `--pull` is used to always download the latest image.
 > * Docker is being used here, but podman can be used instead.
+> * Tests can be disabled with `./ingest_mdir.py --disable-test (...)` depending on the modified code, e.g. no need to build the kernel when only modifying the selftests. Check `./ingest_mdir.py --list-tests`.
 
 # KUnit
 
