@@ -139,9 +139,21 @@ vng -v --run . --user root -a mitigations=off --cpus 4 -- make -C tools/testing/
 Refer to the [kselftest doc](https://docs.kernel.org/dev-tools/kselftest.html#running-a-subset-of-selftests) for more details about running a subset of selftests and more.
 
 
+## What to check?
+
+Check for:
+- failed tests: `not ok (...)`
+- skipped ones: `ok (...) # SKIP`
+- any types of errors in the tests
+- or reported by the kernel: `Call Trace:`, timeout, unexpected stop
+- with and without a debug kernel config: `kernel/configs/debug.config`
+- with a debug kernel config, check for leaks: scan (`echo scan > /sys/kernel/debug/kmemleak`), wait 5 seconds, scan again, check for leaks in `/sys/kernel/debug/kmemleak`
+
+
 ## Dealing with slow runners in performance/latency tests
 
 The `-dbg` runners (and possibly other external runners) export this `KSFT_MACHINE_SLOW=yes` environment variable if the runner's performance is "slow". This can be used by performance and timing tests to avoid returning failures. The tests are expected to still execute the steps (for pure code coverage) but ignore not meeting performance goals.
+
 
 ## Tips
 
