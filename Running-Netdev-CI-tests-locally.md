@@ -81,7 +81,7 @@ docker pull ghcr.io/linux-netdev/nipa-selftests:latest  ## to get the latest ver
 TARGETS=(net net/af_unix net/forwarding net/hsr net/mptcp net/netfilter net/openvswitch net/ovpn net/packetdrill net/ppp net/rds net/tcp_ao nci)
 for target in "${TARGETS[@]}"; do
     rm -f .config
-    run vng --build --force --config "${config}" -v
+    run vng --build -v --force --config "tools/testing/selftests/${target}/config"  # --config kernel/configs/debug.config
     run make headers
     run make -C tools/testing/selftests TARGETS="${target}"
     run sudo vng -v --run . --user root -a mitigations=off --rw --cpus 4 --network loop -- \
