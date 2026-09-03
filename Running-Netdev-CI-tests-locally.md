@@ -92,4 +92,6 @@ done
 
 Feel free to adapt the `TARGETS` array depending on the modifications you did, e.g. by executing tests from the drivers side as well: `drivers/net drivers/net/bonding drivers/net/hw drivers/net/netconsole drivers/net/netdevsim drivers/net/team drivers/net/virtio_net`
 
+If new dependencies are required, feel free to modify the [Dockerfile](https://github.com/linux-netdev/nipa/blob/main/docker/selftests/Dockerfile) and create a [pull request](https://github.com/linux-netdev/nipa/pulls).
+
 For more details about the different steps plus some extra tips, please check this [dedicated page](https://github.com/linux-netdev/nipa/wiki/How-to-run-netdev-selftests-CI-style)
