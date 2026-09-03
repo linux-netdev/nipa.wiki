@@ -23,7 +23,7 @@ There are 3 runner types which can be distinguished by looking at the "Remote":
 
 ## Environment
 
-Virtual tests are executed in Fedora, latest version, with a bunch of dependences either from the official repos, or using some specific versions built from source. Tests are executed in light VMs with the help of [`virtme-ng`](https://github.com/arighi/virtme-ng) which is used to build the kernel and run the tests.
+Virtual tests are executed in Fedora, latest version, with a bunch of dependencies either from the official repos, or using some specific versions built from source. Tests are executed in light VMs with the help of [`virtme-ng`](https://github.com/arighi/virtme-ng) which is used to build the kernel and run the tests.
 
 > [!TIP]
 > The recommended way to execute these tests locally is to use our container images. This can be done by **prefixing each `vng`/`make` command below** with:
