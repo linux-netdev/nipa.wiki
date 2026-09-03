@@ -33,7 +33,7 @@ $ b4 prep --set-prefixes 'net-next'  ## or use `git format-patch` with `--subjec
 $ b4 send -o /tmp/my-series          ## or use `git format-patch -o /tmp/my-series/ (...)`
 
 ## New branch on top of net-next (or net)
-$ git switch -c test netdev-next/main
+$ git switch -c test <base-branch>  # e.g. net-next or net
 
 ## Execute the tests: be patient!
 $ cd $nipa
@@ -45,7 +45,7 @@ The last step doesn't have to be executed from a container, but then all depende
 
 > [!NOTE]  
 > * Images can be built locally using `./docker/build.sh` script.
-> * `--pull` is used to always download the latest image.
+> * When using `./docker/build/run.sh`, `--pull` downloads the latest image.
 > * Docker is being used here, but podman can be used instead.
 > * Tests can be disabled with `./ingest_mdir.py --disable-test (...)` depending on the modified code, e.g. no need to build the kernel when only modifying the selftests. Check `./ingest_mdir.py --list-tests`.
 
@@ -65,7 +65,7 @@ This part describes how selftests are executed in the netdev CI. It's not the on
 
 ## Environment
 
-Virtual tests are executed in Fedora, latest version, with a bunch of dependencies either from the official repos, or using some specific versions built from source. Tests are executed in light VMs with the help of [`virtme-ng`](https://github.com/arighi/virtme-ng) which is used to build the kernel and run the tests.
+Virtual tests are executed in Fedora, latest version, with a bunch of dependencies either from the official repos, or using some specific versions built from source. Tests are executed in lightweight VMs with the help of [`virtme-ng`](https://github.com/arighi/virtme-ng) which is used to build the kernel and run the tests.
 
 > [!TIP]
 > The recommended way to execute these tests locally is to use our container images. This can be done by **running `vng`/`make`/`qemu` commands from a container** started with `${nipa}/docker/selftests/run.sh --pull`. Commands can be passed to this script to execute them directly from the container. An `alias` can be used to have a shorter prefix, see below.
