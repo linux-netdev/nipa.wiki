@@ -76,8 +76,8 @@ To build and execute all net selftests:
 
 ```shell
 cd $linux
-alias run="${nipa}/docker/selftests/run.sh"             ## or the full docker/podman command
-docker pull ghcr.io/linux-netdev/nipa-selftests:latest  ## to get the latest version once
+alias run="${nipa}/docker/selftests/run.sh"  ## or the full docker/podman command
+run --pull true                              ## to get the latest version
 
 TARGETS=(net net/af_unix net/forwarding net/hsr net/mptcp net/netfilter net/openvswitch net/ovpn net/packetdrill net/ppp net/rds net/tcp_ao nci)
 for target in "${TARGETS[@]}"; do
