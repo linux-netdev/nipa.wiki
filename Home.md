@@ -7,7 +7,8 @@ General:
 Networking selftests:
  * [Guidance for test authors](https://github.com/linux-netdev/nipa/wiki/Guidance-for-test-authors)
  * Running tests
-   * [How to reproduce CI results](https://github.com/linux-netdev/nipa/wiki/How-to-run-netdev-selftests-CI-style)
+   * [Running CI tests locally](https://github.com/linux-netdev/nipa/wiki/Running-Netdev-CI-tests-locally)
+   * [More details and tips about netdev selftests](https://github.com/linux-netdev/nipa/wiki/How-to-run-netdev-selftests-CI-style)
    * [Running driver tests](https://github.com/linux-netdev/nipa/wiki/Running-driver-tests)
    * [Running driver tests on virtio](https://github.com/linux-netdev/nipa/wiki/Running-driver-tests-on-virtio)
 
