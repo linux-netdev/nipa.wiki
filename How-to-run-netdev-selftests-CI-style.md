@@ -59,11 +59,11 @@ run --pull true                              ## to get the latest version
 TARGETS=(net net/af_unix net/forwarding net/hsr net/mptcp net/netfilter net/openvswitch net/ovpn net/packetdrill net/ppp net/rds net/tcp_ao nci)
 for target in "${TARGETS[@]}"; do
     rm -f .config
-    run vng --build --force --config "${config}" -v
+    run vng --build --force --config "tools/testing/selftests/${target}/config"  # --config kernel/configs/debug.config
     run make headers
     run make -C tools/testing/selftests TARGETS="${target}"
-    run sudo vng -v --run . --user root -a mitigations=off --rw --cpus 4 --network loop -- \
-        make -C tools/testing/selftests TARGETS="${target}" run_tests
+    run sudo vng --run . --user root -a mitigations=off --rw --cpus 4 --network loop -- \
+        make -C tools/testing/selftests TARGETS="${target}" run_tests  # parsable TAP format produced
 done
 ```
 
